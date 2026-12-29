@@ -10,33 +10,273 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as SiteAboutUsRouteImport } from './routes/_site/about-us'
+import { Route as SiteCommitteeRouteImport } from './routes/_site/committee'
+import { Route as SiteContactRouteImport } from './routes/_site/contact'
+import { Route as SiteDestinationsRouteImport } from './routes/_site/destinations'
+import { Route as SiteExploreNaneghatRouteImport } from './routes/_site/explore-naneghat'
+import { Route as SiteFoodCartRouteImport } from './routes/_site/food-cart'
+import { Route as SiteFoodCheckoutRouteImport } from './routes/_site/food-checkout'
+import { Route as SiteGalleryRouteImport } from './routes/_site/gallery'
+import { Route as SiteHotelBookingRouteImport } from './routes/_site/hotel-booking'
+import { Route as SiteHotelRegistrationRouteImport } from './routes/_site/hotel-registration'
+import { Route as SiteLocalFoodRouteImport } from './routes/_site/local-food'
+import { Route as SiteReviewsRouteImport } from './routes/_site/reviews'
+import { Route as SiteStayHotelsRouteImport } from './routes/_site/stay-hotels'
+import { Route as SiteTourBookingRouteImport } from './routes/_site/tour-booking'
+import { Route as SiteTrekkingToursRouteImport } from './routes/_site/trekking-tours'
+import { Route as SiteVendorRegistrationRouteImport } from './routes/_site/vendor-registration'
+import { Route as SiteFoodDetailsIdRouteImport } from './routes/_site/food-details.$id'
+import { Route as SiteHotelDetailsIdRouteImport } from './routes/_site/hotel-details.$id'
+import { Route as SitePackageDetailsIdRouteImport } from './routes/_site/package-details.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SiteAboutUsRoute = SiteAboutUsRouteImport.update({
+  id: '/about-us',
+  path: '/about-us',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteCommitteeRoute = SiteCommitteeRouteImport.update({
+  id: '/committee',
+  path: '/committee',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteContactRoute = SiteContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteDestinationsRoute = SiteDestinationsRouteImport.update({
+  id: '/destinations',
+  path: '/destinations',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteExploreNaneghatRoute = SiteExploreNaneghatRouteImport.update({
+  id: '/explore-naneghat',
+  path: '/explore-naneghat',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFoodCartRoute = SiteFoodCartRouteImport.update({
+  id: '/food-cart',
+  path: '/food-cart',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFoodCheckoutRoute = SiteFoodCheckoutRouteImport.update({
+  id: '/food-checkout',
+  path: '/food-checkout',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteGalleryRoute = SiteGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteHotelBookingRoute = SiteHotelBookingRouteImport.update({
+  id: '/hotel-booking',
+  path: '/hotel-booking',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteHotelRegistrationRoute = SiteHotelRegistrationRouteImport.update({
+  id: '/hotel-registration',
+  path: '/hotel-registration',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteLocalFoodRoute = SiteLocalFoodRouteImport.update({
+  id: '/local-food',
+  path: '/local-food',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteReviewsRoute = SiteReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteStayHotelsRoute = SiteStayHotelsRouteImport.update({
+  id: '/stay-hotels',
+  path: '/stay-hotels',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTourBookingRoute = SiteTourBookingRouteImport.update({
+  id: '/tour-booking',
+  path: '/tour-booking',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteTrekkingToursRoute = SiteTrekkingToursRouteImport.update({
+  id: '/trekking-tours',
+  path: '/trekking-tours',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteVendorRegistrationRoute = SiteVendorRegistrationRouteImport.update({
+  id: '/vendor-registration',
+  path: '/vendor-registration',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteFoodDetailsIdRoute = SiteFoodDetailsIdRouteImport.update({
+  id: '/food-details/$id',
+  path: '/food-details/$id',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteHotelDetailsIdRoute = SiteHotelDetailsIdRouteImport.update({
+  id: '/hotel-details/$id',
+  path: '/hotel-details/$id',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePackageDetailsIdRoute = SitePackageDetailsIdRouteImport.update({
+  id: '/package-details/$id',
+  path: '/package-details/$id',
+  getParentRoute: () => SiteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about-us': typeof SiteAboutUsRoute
+  '/committee': typeof SiteCommitteeRoute
+  '/contact': typeof SiteContactRoute
+  '/destinations': typeof SiteDestinationsRoute
+  '/explore-naneghat': typeof SiteExploreNaneghatRoute
+  '/food-cart': typeof SiteFoodCartRoute
+  '/food-checkout': typeof SiteFoodCheckoutRoute
+  '/gallery': typeof SiteGalleryRoute
+  '/hotel-booking': typeof SiteHotelBookingRoute
+  '/hotel-registration': typeof SiteHotelRegistrationRoute
+  '/local-food': typeof SiteLocalFoodRoute
+  '/reviews': typeof SiteReviewsRoute
+  '/stay-hotels': typeof SiteStayHotelsRoute
+  '/tour-booking': typeof SiteTourBookingRoute
+  '/trekking-tours': typeof SiteTrekkingToursRoute
+  '/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/food-details/$id': typeof SiteFoodDetailsIdRoute
+  '/hotel-details/$id': typeof SiteHotelDetailsIdRoute
+  '/package-details/$id': typeof SitePackageDetailsIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about-us': typeof SiteAboutUsRoute
+  '/committee': typeof SiteCommitteeRoute
+  '/contact': typeof SiteContactRoute
+  '/destinations': typeof SiteDestinationsRoute
+  '/explore-naneghat': typeof SiteExploreNaneghatRoute
+  '/food-cart': typeof SiteFoodCartRoute
+  '/food-checkout': typeof SiteFoodCheckoutRoute
+  '/gallery': typeof SiteGalleryRoute
+  '/hotel-booking': typeof SiteHotelBookingRoute
+  '/hotel-registration': typeof SiteHotelRegistrationRoute
+  '/local-food': typeof SiteLocalFoodRoute
+  '/reviews': typeof SiteReviewsRoute
+  '/stay-hotels': typeof SiteStayHotelsRoute
+  '/tour-booking': typeof SiteTourBookingRoute
+  '/trekking-tours': typeof SiteTrekkingToursRoute
+  '/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/food-details/$id': typeof SiteFoodDetailsIdRoute
+  '/hotel-details/$id': typeof SiteHotelDetailsIdRoute
+  '/package-details/$id': typeof SitePackageDetailsIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_site': typeof SiteRouteWithChildren
+  '/_site/about-us': typeof SiteAboutUsRoute
+  '/_site/committee': typeof SiteCommitteeRoute
+  '/_site/contact': typeof SiteContactRoute
+  '/_site/destinations': typeof SiteDestinationsRoute
+  '/_site/explore-naneghat': typeof SiteExploreNaneghatRoute
+  '/_site/food-cart': typeof SiteFoodCartRoute
+  '/_site/food-checkout': typeof SiteFoodCheckoutRoute
+  '/_site/gallery': typeof SiteGalleryRoute
+  '/_site/hotel-booking': typeof SiteHotelBookingRoute
+  '/_site/hotel-registration': typeof SiteHotelRegistrationRoute
+  '/_site/local-food': typeof SiteLocalFoodRoute
+  '/_site/reviews': typeof SiteReviewsRoute
+  '/_site/stay-hotels': typeof SiteStayHotelsRoute
+  '/_site/tour-booking': typeof SiteTourBookingRoute
+  '/_site/trekking-tours': typeof SiteTrekkingToursRoute
+  '/_site/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/_site/food-details/$id': typeof SiteFoodDetailsIdRoute
+  '/_site/hotel-details/$id': typeof SiteHotelDetailsIdRoute
+  '/_site/package-details/$id': typeof SitePackageDetailsIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about-us'
+    | '/committee'
+    | '/contact'
+    | '/destinations'
+    | '/explore-naneghat'
+    | '/food-cart'
+    | '/food-checkout'
+    | '/gallery'
+    | '/hotel-booking'
+    | '/hotel-registration'
+    | '/local-food'
+    | '/reviews'
+    | '/stay-hotels'
+    | '/tour-booking'
+    | '/trekking-tours'
+    | '/vendor-registration'
+    | '/food-details/$id'
+    | '/hotel-details/$id'
+    | '/package-details/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about-us'
+    | '/committee'
+    | '/contact'
+    | '/destinations'
+    | '/explore-naneghat'
+    | '/food-cart'
+    | '/food-checkout'
+    | '/gallery'
+    | '/hotel-booking'
+    | '/hotel-registration'
+    | '/local-food'
+    | '/reviews'
+    | '/stay-hotels'
+    | '/tour-booking'
+    | '/trekking-tours'
+    | '/vendor-registration'
+    | '/food-details/$id'
+    | '/hotel-details/$id'
+    | '/package-details/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_site'
+    | '/_site/about-us'
+    | '/_site/committee'
+    | '/_site/contact'
+    | '/_site/destinations'
+    | '/_site/explore-naneghat'
+    | '/_site/food-cart'
+    | '/_site/food-checkout'
+    | '/_site/gallery'
+    | '/_site/hotel-booking'
+    | '/_site/hotel-registration'
+    | '/_site/local-food'
+    | '/_site/reviews'
+    | '/_site/stay-hotels'
+    | '/_site/tour-booking'
+    | '/_site/trekking-tours'
+    | '/_site/vendor-registration'
+    | '/_site/food-details/$id'
+    | '/_site/hotel-details/$id'
+    | '/_site/package-details/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SiteRoute: typeof SiteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +288,198 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_site/about-us': {
+      id: '/_site/about-us'
+      path: '/about-us'
+      fullPath: '/about-us'
+      preLoaderRoute: typeof SiteAboutUsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/committee': {
+      id: '/_site/committee'
+      path: '/committee'
+      fullPath: '/committee'
+      preLoaderRoute: typeof SiteCommitteeRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/contact': {
+      id: '/_site/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof SiteContactRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/destinations': {
+      id: '/_site/destinations'
+      path: '/destinations'
+      fullPath: '/destinations'
+      preLoaderRoute: typeof SiteDestinationsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/explore-naneghat': {
+      id: '/_site/explore-naneghat'
+      path: '/explore-naneghat'
+      fullPath: '/explore-naneghat'
+      preLoaderRoute: typeof SiteExploreNaneghatRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/food-cart': {
+      id: '/_site/food-cart'
+      path: '/food-cart'
+      fullPath: '/food-cart'
+      preLoaderRoute: typeof SiteFoodCartRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/food-checkout': {
+      id: '/_site/food-checkout'
+      path: '/food-checkout'
+      fullPath: '/food-checkout'
+      preLoaderRoute: typeof SiteFoodCheckoutRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/gallery': {
+      id: '/_site/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof SiteGalleryRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/hotel-booking': {
+      id: '/_site/hotel-booking'
+      path: '/hotel-booking'
+      fullPath: '/hotel-booking'
+      preLoaderRoute: typeof SiteHotelBookingRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/hotel-registration': {
+      id: '/_site/hotel-registration'
+      path: '/hotel-registration'
+      fullPath: '/hotel-registration'
+      preLoaderRoute: typeof SiteHotelRegistrationRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/local-food': {
+      id: '/_site/local-food'
+      path: '/local-food'
+      fullPath: '/local-food'
+      preLoaderRoute: typeof SiteLocalFoodRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/reviews': {
+      id: '/_site/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof SiteReviewsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/stay-hotels': {
+      id: '/_site/stay-hotels'
+      path: '/stay-hotels'
+      fullPath: '/stay-hotels'
+      preLoaderRoute: typeof SiteStayHotelsRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/tour-booking': {
+      id: '/_site/tour-booking'
+      path: '/tour-booking'
+      fullPath: '/tour-booking'
+      preLoaderRoute: typeof SiteTourBookingRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/trekking-tours': {
+      id: '/_site/trekking-tours'
+      path: '/trekking-tours'
+      fullPath: '/trekking-tours'
+      preLoaderRoute: typeof SiteTrekkingToursRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/vendor-registration': {
+      id: '/_site/vendor-registration'
+      path: '/vendor-registration'
+      fullPath: '/vendor-registration'
+      preLoaderRoute: typeof SiteVendorRegistrationRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/food-details/$id': {
+      id: '/_site/food-details/$id'
+      path: '/food-details/$id'
+      fullPath: '/food-details/$id'
+      preLoaderRoute: typeof SiteFoodDetailsIdRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/hotel-details/$id': {
+      id: '/_site/hotel-details/$id'
+      path: '/hotel-details/$id'
+      fullPath: '/hotel-details/$id'
+      preLoaderRoute: typeof SiteHotelDetailsIdRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/package-details/$id': {
+      id: '/_site/package-details/$id'
+      path: '/package-details/$id'
+      fullPath: '/package-details/$id'
+      preLoaderRoute: typeof SitePackageDetailsIdRouteImport
+      parentRoute: typeof SiteRoute
+    }
   }
 }
 
+interface SiteRouteChildren {
+  SiteAboutUsRoute: typeof SiteAboutUsRoute
+  SiteCommitteeRoute: typeof SiteCommitteeRoute
+  SiteContactRoute: typeof SiteContactRoute
+  SiteDestinationsRoute: typeof SiteDestinationsRoute
+  SiteExploreNaneghatRoute: typeof SiteExploreNaneghatRoute
+  SiteFoodCartRoute: typeof SiteFoodCartRoute
+  SiteFoodCheckoutRoute: typeof SiteFoodCheckoutRoute
+  SiteGalleryRoute: typeof SiteGalleryRoute
+  SiteHotelBookingRoute: typeof SiteHotelBookingRoute
+  SiteHotelRegistrationRoute: typeof SiteHotelRegistrationRoute
+  SiteLocalFoodRoute: typeof SiteLocalFoodRoute
+  SiteReviewsRoute: typeof SiteReviewsRoute
+  SiteStayHotelsRoute: typeof SiteStayHotelsRoute
+  SiteTourBookingRoute: typeof SiteTourBookingRoute
+  SiteTrekkingToursRoute: typeof SiteTrekkingToursRoute
+  SiteVendorRegistrationRoute: typeof SiteVendorRegistrationRoute
+  SiteFoodDetailsIdRoute: typeof SiteFoodDetailsIdRoute
+  SiteHotelDetailsIdRoute: typeof SiteHotelDetailsIdRoute
+  SitePackageDetailsIdRoute: typeof SitePackageDetailsIdRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteAboutUsRoute: SiteAboutUsRoute,
+  SiteCommitteeRoute: SiteCommitteeRoute,
+  SiteContactRoute: SiteContactRoute,
+  SiteDestinationsRoute: SiteDestinationsRoute,
+  SiteExploreNaneghatRoute: SiteExploreNaneghatRoute,
+  SiteFoodCartRoute: SiteFoodCartRoute,
+  SiteFoodCheckoutRoute: SiteFoodCheckoutRoute,
+  SiteGalleryRoute: SiteGalleryRoute,
+  SiteHotelBookingRoute: SiteHotelBookingRoute,
+  SiteHotelRegistrationRoute: SiteHotelRegistrationRoute,
+  SiteLocalFoodRoute: SiteLocalFoodRoute,
+  SiteReviewsRoute: SiteReviewsRoute,
+  SiteStayHotelsRoute: SiteStayHotelsRoute,
+  SiteTourBookingRoute: SiteTourBookingRoute,
+  SiteTrekkingToursRoute: SiteTrekkingToursRoute,
+  SiteVendorRegistrationRoute: SiteVendorRegistrationRoute,
+  SiteFoodDetailsIdRoute: SiteFoodDetailsIdRoute,
+  SiteHotelDetailsIdRoute: SiteHotelDetailsIdRoute,
+  SitePackageDetailsIdRoute: SitePackageDetailsIdRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SiteRoute: SiteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
