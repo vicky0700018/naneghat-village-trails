@@ -27,6 +27,9 @@ import { Route as SiteStayHotelsRouteImport } from './routes/_site/stay-hotels'
 import { Route as SiteTourBookingRouteImport } from './routes/_site/tour-booking'
 import { Route as SiteTrekkingToursRouteImport } from './routes/_site/trekking-tours'
 import { Route as SiteVendorRegistrationRouteImport } from './routes/_site/vendor-registration'
+import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as FoodVendorLoginRouteImport } from './routes/food-vendor/login'
+import { Route as HotelOwnerLoginRouteImport } from './routes/hotel-owner/login'
 import { Route as SiteFoodDetailsIdRouteImport } from './routes/_site/food-details.$id'
 import { Route as SiteHotelDetailsIdRouteImport } from './routes/_site/hotel-details.$id'
 import { Route as SitePackageDetailsIdRouteImport } from './routes/_site/package-details.$id'
@@ -120,6 +123,21 @@ const SiteVendorRegistrationRoute = SiteVendorRegistrationRouteImport.update({
   path: '/vendor-registration',
   getParentRoute: () => SiteRoute,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FoodVendorLoginRoute = FoodVendorLoginRouteImport.update({
+  id: '/food-vendor/login',
+  path: '/food-vendor/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelOwnerLoginRoute = HotelOwnerLoginRouteImport.update({
+  id: '/hotel-owner/login',
+  path: '/hotel-owner/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteFoodDetailsIdRoute = SiteFoodDetailsIdRouteImport.update({
   id: '/food-details/$id',
   path: '/food-details/$id',
@@ -154,6 +172,9 @@ export interface FileRoutesByFullPath {
   '/tour-booking': typeof SiteTourBookingRoute
   '/trekking-tours': typeof SiteTrekkingToursRoute
   '/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/food-vendor/login': typeof FoodVendorLoginRoute
+  '/hotel-owner/login': typeof HotelOwnerLoginRoute
   '/food-details/$id': typeof SiteFoodDetailsIdRoute
   '/hotel-details/$id': typeof SiteHotelDetailsIdRoute
   '/package-details/$id': typeof SitePackageDetailsIdRoute
@@ -176,6 +197,9 @@ export interface FileRoutesByTo {
   '/tour-booking': typeof SiteTourBookingRoute
   '/trekking-tours': typeof SiteTrekkingToursRoute
   '/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/food-vendor/login': typeof FoodVendorLoginRoute
+  '/hotel-owner/login': typeof HotelOwnerLoginRoute
   '/food-details/$id': typeof SiteFoodDetailsIdRoute
   '/hotel-details/$id': typeof SiteHotelDetailsIdRoute
   '/package-details/$id': typeof SitePackageDetailsIdRoute
@@ -200,6 +224,9 @@ export interface FileRoutesById {
   '/_site/tour-booking': typeof SiteTourBookingRoute
   '/_site/trekking-tours': typeof SiteTrekkingToursRoute
   '/_site/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/food-vendor/login': typeof FoodVendorLoginRoute
+  '/hotel-owner/login': typeof HotelOwnerLoginRoute
   '/_site/food-details/$id': typeof SiteFoodDetailsIdRoute
   '/_site/hotel-details/$id': typeof SiteHotelDetailsIdRoute
   '/_site/package-details/$id': typeof SitePackageDetailsIdRoute
@@ -224,6 +251,9 @@ export interface FileRouteTypes {
     | '/tour-booking'
     | '/trekking-tours'
     | '/vendor-registration'
+    | '/admin/login'
+    | '/food-vendor/login'
+    | '/hotel-owner/login'
     | '/food-details/$id'
     | '/hotel-details/$id'
     | '/package-details/$id'
@@ -246,6 +276,9 @@ export interface FileRouteTypes {
     | '/tour-booking'
     | '/trekking-tours'
     | '/vendor-registration'
+    | '/admin/login'
+    | '/food-vendor/login'
+    | '/hotel-owner/login'
     | '/food-details/$id'
     | '/hotel-details/$id'
     | '/package-details/$id'
@@ -269,6 +302,9 @@ export interface FileRouteTypes {
     | '/_site/tour-booking'
     | '/_site/trekking-tours'
     | '/_site/vendor-registration'
+    | '/admin/login'
+    | '/food-vendor/login'
+    | '/hotel-owner/login'
     | '/_site/food-details/$id'
     | '/_site/hotel-details/$id'
     | '/_site/package-details/$id'
@@ -277,6 +313,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SiteRoute: typeof SiteRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
+  FoodVendorLoginRoute: typeof FoodVendorLoginRoute
+  HotelOwnerLoginRoute: typeof HotelOwnerLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -407,6 +446,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteVendorRegistrationRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/food-vendor/login': {
+      id: '/food-vendor/login'
+      path: '/food-vendor/login'
+      fullPath: '/food-vendor/login'
+      preLoaderRoute: typeof FoodVendorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hotel-owner/login': {
+      id: '/hotel-owner/login'
+      path: '/hotel-owner/login'
+      fullPath: '/hotel-owner/login'
+      preLoaderRoute: typeof HotelOwnerLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_site/food-details/$id': {
       id: '/_site/food-details/$id'
       path: '/food-details/$id'
@@ -480,6 +540,9 @@ const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SiteRoute: SiteRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
+  FoodVendorLoginRoute: FoodVendorLoginRoute,
+  HotelOwnerLoginRoute: HotelOwnerLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

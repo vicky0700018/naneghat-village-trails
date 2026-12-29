@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Demo data lives in one localStorage-backed store (`src/lib/store.ts`, seeded by `src/lib/seed.ts`); no backend. Why: user requires mock data only.
+- UI text is written in English via `t("…")`/`L("…")`; Marathi goes in `src/lib/mr.ts` keyed by the English string. Why: one place to keep translations complete.
+- Saved data refers to bundled photos as `img:<key>` resolved by `src/lib/images.ts`. Why: build file names change between deploys.
+- No UI/icon libraries in new code; use `src/components/kit.tsx`. Why: user constraint.
