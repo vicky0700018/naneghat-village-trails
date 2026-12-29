@@ -27,12 +27,42 @@ import { Route as SiteStayHotelsRouteImport } from './routes/_site/stay-hotels'
 import { Route as SiteTourBookingRouteImport } from './routes/_site/tour-booking'
 import { Route as SiteTrekkingToursRouteImport } from './routes/_site/trekking-tours'
 import { Route as SiteVendorRegistrationRouteImport } from './routes/_site/vendor-registration'
+import { Route as AdminDashRouteImport } from './routes/admin/_dash'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as FoodVendorDashRouteImport } from './routes/food-vendor/_dash'
 import { Route as FoodVendorLoginRouteImport } from './routes/food-vendor/login'
+import { Route as HotelOwnerDashRouteImport } from './routes/hotel-owner/_dash'
 import { Route as HotelOwnerLoginRouteImport } from './routes/hotel-owner/login'
 import { Route as SiteFoodDetailsIdRouteImport } from './routes/_site/food-details.$id'
 import { Route as SiteHotelDetailsIdRouteImport } from './routes/_site/hotel-details.$id'
 import { Route as SitePackageDetailsIdRouteImport } from './routes/_site/package-details.$id'
+import { Route as AdminDashCommitteeRouteImport } from './routes/admin/_dash/committee'
+import { Route as AdminDashCustomersRouteImport } from './routes/admin/_dash/customers'
+import { Route as AdminDashDashboardRouteImport } from './routes/admin/_dash/dashboard'
+import { Route as AdminDashDestinationsRouteImport } from './routes/admin/_dash/destinations'
+import { Route as AdminDashFoodItemsRouteImport } from './routes/admin/_dash/food-items'
+import { Route as AdminDashFoodOrdersRouteImport } from './routes/admin/_dash/food-orders'
+import { Route as AdminDashGalleryRouteImport } from './routes/admin/_dash/gallery'
+import { Route as AdminDashHotelBookingsRouteImport } from './routes/admin/_dash/hotel-bookings'
+import { Route as AdminDashHotelsRouteImport } from './routes/admin/_dash/hotels'
+import { Route as AdminDashPaymentsRouteImport } from './routes/admin/_dash/payments'
+import { Route as AdminDashReportsRouteImport } from './routes/admin/_dash/reports'
+import { Route as AdminDashReviewsRouteImport } from './routes/admin/_dash/reviews'
+import { Route as AdminDashRoomsRouteImport } from './routes/admin/_dash/rooms'
+import { Route as AdminDashTourBookingsRouteImport } from './routes/admin/_dash/tour-bookings'
+import { Route as AdminDashTourPackagesRouteImport } from './routes/admin/_dash/tour-packages'
+import { Route as AdminDashVendorsRouteImport } from './routes/admin/_dash/vendors'
+import { Route as AdminDashWebsiteSettingsRouteImport } from './routes/admin/_dash/website-settings'
+import { Route as FoodVendorDashDashboardRouteImport } from './routes/food-vendor/_dash/dashboard'
+import { Route as FoodVendorDashEarningsRouteImport } from './routes/food-vendor/_dash/earnings'
+import { Route as FoodVendorDashMenuRouteImport } from './routes/food-vendor/_dash/menu'
+import { Route as FoodVendorDashOrdersRouteImport } from './routes/food-vendor/_dash/orders'
+import { Route as FoodVendorDashProfileRouteImport } from './routes/food-vendor/_dash/profile'
+import { Route as HotelOwnerDashBookingsRouteImport } from './routes/hotel-owner/_dash/bookings'
+import { Route as HotelOwnerDashDashboardRouteImport } from './routes/hotel-owner/_dash/dashboard'
+import { Route as HotelOwnerDashEarningsRouteImport } from './routes/hotel-owner/_dash/earnings'
+import { Route as HotelOwnerDashProfileRouteImport } from './routes/hotel-owner/_dash/profile'
+import { Route as HotelOwnerDashRoomsRouteImport } from './routes/hotel-owner/_dash/rooms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -123,14 +153,29 @@ const SiteVendorRegistrationRoute = SiteVendorRegistrationRouteImport.update({
   path: '/vendor-registration',
   getParentRoute: () => SiteRoute,
 } as any)
+const AdminDashRoute = AdminDashRouteImport.update({
+  id: '/admin/_dash',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin/login',
   path: '/admin/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoodVendorDashRoute = FoodVendorDashRouteImport.update({
+  id: '/food-vendor/_dash',
+  path: '/food-vendor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FoodVendorLoginRoute = FoodVendorLoginRouteImport.update({
   id: '/food-vendor/login',
   path: '/food-vendor/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HotelOwnerDashRoute = HotelOwnerDashRouteImport.update({
+  id: '/hotel-owner/_dash',
+  path: '/hotel-owner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HotelOwnerLoginRoute = HotelOwnerLoginRouteImport.update({
@@ -153,6 +198,142 @@ const SitePackageDetailsIdRoute = SitePackageDetailsIdRouteImport.update({
   path: '/package-details/$id',
   getParentRoute: () => SiteRoute,
 } as any)
+const AdminDashCommitteeRoute = AdminDashCommitteeRouteImport.update({
+  id: '/committee',
+  path: '/committee',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashCustomersRoute = AdminDashCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashDashboardRoute = AdminDashDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashDestinationsRoute = AdminDashDestinationsRouteImport.update({
+  id: '/destinations',
+  path: '/destinations',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashFoodItemsRoute = AdminDashFoodItemsRouteImport.update({
+  id: '/food-items',
+  path: '/food-items',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashFoodOrdersRoute = AdminDashFoodOrdersRouteImport.update({
+  id: '/food-orders',
+  path: '/food-orders',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashGalleryRoute = AdminDashGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashHotelBookingsRoute = AdminDashHotelBookingsRouteImport.update({
+  id: '/hotel-bookings',
+  path: '/hotel-bookings',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashHotelsRoute = AdminDashHotelsRouteImport.update({
+  id: '/hotels',
+  path: '/hotels',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashPaymentsRoute = AdminDashPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashReportsRoute = AdminDashReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashReviewsRoute = AdminDashReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashRoomsRoute = AdminDashRoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashTourBookingsRoute = AdminDashTourBookingsRouteImport.update({
+  id: '/tour-bookings',
+  path: '/tour-bookings',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashTourPackagesRoute = AdminDashTourPackagesRouteImport.update({
+  id: '/tour-packages',
+  path: '/tour-packages',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashVendorsRoute = AdminDashVendorsRouteImport.update({
+  id: '/vendors',
+  path: '/vendors',
+  getParentRoute: () => AdminDashRoute,
+} as any)
+const AdminDashWebsiteSettingsRoute =
+  AdminDashWebsiteSettingsRouteImport.update({
+    id: '/website-settings',
+    path: '/website-settings',
+    getParentRoute: () => AdminDashRoute,
+  } as any)
+const FoodVendorDashDashboardRoute = FoodVendorDashDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => FoodVendorDashRoute,
+} as any)
+const FoodVendorDashEarningsRoute = FoodVendorDashEarningsRouteImport.update({
+  id: '/earnings',
+  path: '/earnings',
+  getParentRoute: () => FoodVendorDashRoute,
+} as any)
+const FoodVendorDashMenuRoute = FoodVendorDashMenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => FoodVendorDashRoute,
+} as any)
+const FoodVendorDashOrdersRoute = FoodVendorDashOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => FoodVendorDashRoute,
+} as any)
+const FoodVendorDashProfileRoute = FoodVendorDashProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => FoodVendorDashRoute,
+} as any)
+const HotelOwnerDashBookingsRoute = HotelOwnerDashBookingsRouteImport.update({
+  id: '/bookings',
+  path: '/bookings',
+  getParentRoute: () => HotelOwnerDashRoute,
+} as any)
+const HotelOwnerDashDashboardRoute = HotelOwnerDashDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => HotelOwnerDashRoute,
+} as any)
+const HotelOwnerDashEarningsRoute = HotelOwnerDashEarningsRouteImport.update({
+  id: '/earnings',
+  path: '/earnings',
+  getParentRoute: () => HotelOwnerDashRoute,
+} as any)
+const HotelOwnerDashProfileRoute = HotelOwnerDashProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => HotelOwnerDashRoute,
+} as any)
+const HotelOwnerDashRoomsRoute = HotelOwnerDashRoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => HotelOwnerDashRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -172,12 +353,42 @@ export interface FileRoutesByFullPath {
   '/tour-booking': typeof SiteTourBookingRoute
   '/trekking-tours': typeof SiteTrekkingToursRoute
   '/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/admin': typeof AdminDashRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/food-vendor': typeof FoodVendorDashRouteWithChildren
   '/food-vendor/login': typeof FoodVendorLoginRoute
+  '/hotel-owner': typeof HotelOwnerDashRouteWithChildren
   '/hotel-owner/login': typeof HotelOwnerLoginRoute
   '/food-details/$id': typeof SiteFoodDetailsIdRoute
   '/hotel-details/$id': typeof SiteHotelDetailsIdRoute
   '/package-details/$id': typeof SitePackageDetailsIdRoute
+  '/admin/committee': typeof AdminDashCommitteeRoute
+  '/admin/customers': typeof AdminDashCustomersRoute
+  '/admin/dashboard': typeof AdminDashDashboardRoute
+  '/admin/destinations': typeof AdminDashDestinationsRoute
+  '/admin/food-items': typeof AdminDashFoodItemsRoute
+  '/admin/food-orders': typeof AdminDashFoodOrdersRoute
+  '/admin/gallery': typeof AdminDashGalleryRoute
+  '/admin/hotel-bookings': typeof AdminDashHotelBookingsRoute
+  '/admin/hotels': typeof AdminDashHotelsRoute
+  '/admin/payments': typeof AdminDashPaymentsRoute
+  '/admin/reports': typeof AdminDashReportsRoute
+  '/admin/reviews': typeof AdminDashReviewsRoute
+  '/admin/rooms': typeof AdminDashRoomsRoute
+  '/admin/tour-bookings': typeof AdminDashTourBookingsRoute
+  '/admin/tour-packages': typeof AdminDashTourPackagesRoute
+  '/admin/vendors': typeof AdminDashVendorsRoute
+  '/admin/website-settings': typeof AdminDashWebsiteSettingsRoute
+  '/food-vendor/dashboard': typeof FoodVendorDashDashboardRoute
+  '/food-vendor/earnings': typeof FoodVendorDashEarningsRoute
+  '/food-vendor/menu': typeof FoodVendorDashMenuRoute
+  '/food-vendor/orders': typeof FoodVendorDashOrdersRoute
+  '/food-vendor/profile': typeof FoodVendorDashProfileRoute
+  '/hotel-owner/bookings': typeof HotelOwnerDashBookingsRoute
+  '/hotel-owner/dashboard': typeof HotelOwnerDashDashboardRoute
+  '/hotel-owner/earnings': typeof HotelOwnerDashEarningsRoute
+  '/hotel-owner/profile': typeof HotelOwnerDashProfileRoute
+  '/hotel-owner/rooms': typeof HotelOwnerDashRoomsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -197,12 +408,42 @@ export interface FileRoutesByTo {
   '/tour-booking': typeof SiteTourBookingRoute
   '/trekking-tours': typeof SiteTrekkingToursRoute
   '/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/admin': typeof AdminDashRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/food-vendor': typeof FoodVendorDashRouteWithChildren
   '/food-vendor/login': typeof FoodVendorLoginRoute
+  '/hotel-owner': typeof HotelOwnerDashRouteWithChildren
   '/hotel-owner/login': typeof HotelOwnerLoginRoute
   '/food-details/$id': typeof SiteFoodDetailsIdRoute
   '/hotel-details/$id': typeof SiteHotelDetailsIdRoute
   '/package-details/$id': typeof SitePackageDetailsIdRoute
+  '/admin/committee': typeof AdminDashCommitteeRoute
+  '/admin/customers': typeof AdminDashCustomersRoute
+  '/admin/dashboard': typeof AdminDashDashboardRoute
+  '/admin/destinations': typeof AdminDashDestinationsRoute
+  '/admin/food-items': typeof AdminDashFoodItemsRoute
+  '/admin/food-orders': typeof AdminDashFoodOrdersRoute
+  '/admin/gallery': typeof AdminDashGalleryRoute
+  '/admin/hotel-bookings': typeof AdminDashHotelBookingsRoute
+  '/admin/hotels': typeof AdminDashHotelsRoute
+  '/admin/payments': typeof AdminDashPaymentsRoute
+  '/admin/reports': typeof AdminDashReportsRoute
+  '/admin/reviews': typeof AdminDashReviewsRoute
+  '/admin/rooms': typeof AdminDashRoomsRoute
+  '/admin/tour-bookings': typeof AdminDashTourBookingsRoute
+  '/admin/tour-packages': typeof AdminDashTourPackagesRoute
+  '/admin/vendors': typeof AdminDashVendorsRoute
+  '/admin/website-settings': typeof AdminDashWebsiteSettingsRoute
+  '/food-vendor/dashboard': typeof FoodVendorDashDashboardRoute
+  '/food-vendor/earnings': typeof FoodVendorDashEarningsRoute
+  '/food-vendor/menu': typeof FoodVendorDashMenuRoute
+  '/food-vendor/orders': typeof FoodVendorDashOrdersRoute
+  '/food-vendor/profile': typeof FoodVendorDashProfileRoute
+  '/hotel-owner/bookings': typeof HotelOwnerDashBookingsRoute
+  '/hotel-owner/dashboard': typeof HotelOwnerDashDashboardRoute
+  '/hotel-owner/earnings': typeof HotelOwnerDashEarningsRoute
+  '/hotel-owner/profile': typeof HotelOwnerDashProfileRoute
+  '/hotel-owner/rooms': typeof HotelOwnerDashRoomsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -224,12 +465,42 @@ export interface FileRoutesById {
   '/_site/tour-booking': typeof SiteTourBookingRoute
   '/_site/trekking-tours': typeof SiteTrekkingToursRoute
   '/_site/vendor-registration': typeof SiteVendorRegistrationRoute
+  '/admin/_dash': typeof AdminDashRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
+  '/food-vendor/_dash': typeof FoodVendorDashRouteWithChildren
   '/food-vendor/login': typeof FoodVendorLoginRoute
+  '/hotel-owner/_dash': typeof HotelOwnerDashRouteWithChildren
   '/hotel-owner/login': typeof HotelOwnerLoginRoute
   '/_site/food-details/$id': typeof SiteFoodDetailsIdRoute
   '/_site/hotel-details/$id': typeof SiteHotelDetailsIdRoute
   '/_site/package-details/$id': typeof SitePackageDetailsIdRoute
+  '/admin/_dash/committee': typeof AdminDashCommitteeRoute
+  '/admin/_dash/customers': typeof AdminDashCustomersRoute
+  '/admin/_dash/dashboard': typeof AdminDashDashboardRoute
+  '/admin/_dash/destinations': typeof AdminDashDestinationsRoute
+  '/admin/_dash/food-items': typeof AdminDashFoodItemsRoute
+  '/admin/_dash/food-orders': typeof AdminDashFoodOrdersRoute
+  '/admin/_dash/gallery': typeof AdminDashGalleryRoute
+  '/admin/_dash/hotel-bookings': typeof AdminDashHotelBookingsRoute
+  '/admin/_dash/hotels': typeof AdminDashHotelsRoute
+  '/admin/_dash/payments': typeof AdminDashPaymentsRoute
+  '/admin/_dash/reports': typeof AdminDashReportsRoute
+  '/admin/_dash/reviews': typeof AdminDashReviewsRoute
+  '/admin/_dash/rooms': typeof AdminDashRoomsRoute
+  '/admin/_dash/tour-bookings': typeof AdminDashTourBookingsRoute
+  '/admin/_dash/tour-packages': typeof AdminDashTourPackagesRoute
+  '/admin/_dash/vendors': typeof AdminDashVendorsRoute
+  '/admin/_dash/website-settings': typeof AdminDashWebsiteSettingsRoute
+  '/food-vendor/_dash/dashboard': typeof FoodVendorDashDashboardRoute
+  '/food-vendor/_dash/earnings': typeof FoodVendorDashEarningsRoute
+  '/food-vendor/_dash/menu': typeof FoodVendorDashMenuRoute
+  '/food-vendor/_dash/orders': typeof FoodVendorDashOrdersRoute
+  '/food-vendor/_dash/profile': typeof FoodVendorDashProfileRoute
+  '/hotel-owner/_dash/bookings': typeof HotelOwnerDashBookingsRoute
+  '/hotel-owner/_dash/dashboard': typeof HotelOwnerDashDashboardRoute
+  '/hotel-owner/_dash/earnings': typeof HotelOwnerDashEarningsRoute
+  '/hotel-owner/_dash/profile': typeof HotelOwnerDashProfileRoute
+  '/hotel-owner/_dash/rooms': typeof HotelOwnerDashRoomsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,12 +522,42 @@ export interface FileRouteTypes {
     | '/tour-booking'
     | '/trekking-tours'
     | '/vendor-registration'
+    | '/admin'
     | '/admin/login'
+    | '/food-vendor'
     | '/food-vendor/login'
+    | '/hotel-owner'
     | '/hotel-owner/login'
     | '/food-details/$id'
     | '/hotel-details/$id'
     | '/package-details/$id'
+    | '/admin/committee'
+    | '/admin/customers'
+    | '/admin/dashboard'
+    | '/admin/destinations'
+    | '/admin/food-items'
+    | '/admin/food-orders'
+    | '/admin/gallery'
+    | '/admin/hotel-bookings'
+    | '/admin/hotels'
+    | '/admin/payments'
+    | '/admin/reports'
+    | '/admin/reviews'
+    | '/admin/rooms'
+    | '/admin/tour-bookings'
+    | '/admin/tour-packages'
+    | '/admin/vendors'
+    | '/admin/website-settings'
+    | '/food-vendor/dashboard'
+    | '/food-vendor/earnings'
+    | '/food-vendor/menu'
+    | '/food-vendor/orders'
+    | '/food-vendor/profile'
+    | '/hotel-owner/bookings'
+    | '/hotel-owner/dashboard'
+    | '/hotel-owner/earnings'
+    | '/hotel-owner/profile'
+    | '/hotel-owner/rooms'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -276,12 +577,42 @@ export interface FileRouteTypes {
     | '/tour-booking'
     | '/trekking-tours'
     | '/vendor-registration'
+    | '/admin'
     | '/admin/login'
+    | '/food-vendor'
     | '/food-vendor/login'
+    | '/hotel-owner'
     | '/hotel-owner/login'
     | '/food-details/$id'
     | '/hotel-details/$id'
     | '/package-details/$id'
+    | '/admin/committee'
+    | '/admin/customers'
+    | '/admin/dashboard'
+    | '/admin/destinations'
+    | '/admin/food-items'
+    | '/admin/food-orders'
+    | '/admin/gallery'
+    | '/admin/hotel-bookings'
+    | '/admin/hotels'
+    | '/admin/payments'
+    | '/admin/reports'
+    | '/admin/reviews'
+    | '/admin/rooms'
+    | '/admin/tour-bookings'
+    | '/admin/tour-packages'
+    | '/admin/vendors'
+    | '/admin/website-settings'
+    | '/food-vendor/dashboard'
+    | '/food-vendor/earnings'
+    | '/food-vendor/menu'
+    | '/food-vendor/orders'
+    | '/food-vendor/profile'
+    | '/hotel-owner/bookings'
+    | '/hotel-owner/dashboard'
+    | '/hotel-owner/earnings'
+    | '/hotel-owner/profile'
+    | '/hotel-owner/rooms'
   id:
     | '__root__'
     | '/'
@@ -302,19 +633,52 @@ export interface FileRouteTypes {
     | '/_site/tour-booking'
     | '/_site/trekking-tours'
     | '/_site/vendor-registration'
+    | '/admin/_dash'
     | '/admin/login'
+    | '/food-vendor/_dash'
     | '/food-vendor/login'
+    | '/hotel-owner/_dash'
     | '/hotel-owner/login'
     | '/_site/food-details/$id'
     | '/_site/hotel-details/$id'
     | '/_site/package-details/$id'
+    | '/admin/_dash/committee'
+    | '/admin/_dash/customers'
+    | '/admin/_dash/dashboard'
+    | '/admin/_dash/destinations'
+    | '/admin/_dash/food-items'
+    | '/admin/_dash/food-orders'
+    | '/admin/_dash/gallery'
+    | '/admin/_dash/hotel-bookings'
+    | '/admin/_dash/hotels'
+    | '/admin/_dash/payments'
+    | '/admin/_dash/reports'
+    | '/admin/_dash/reviews'
+    | '/admin/_dash/rooms'
+    | '/admin/_dash/tour-bookings'
+    | '/admin/_dash/tour-packages'
+    | '/admin/_dash/vendors'
+    | '/admin/_dash/website-settings'
+    | '/food-vendor/_dash/dashboard'
+    | '/food-vendor/_dash/earnings'
+    | '/food-vendor/_dash/menu'
+    | '/food-vendor/_dash/orders'
+    | '/food-vendor/_dash/profile'
+    | '/hotel-owner/_dash/bookings'
+    | '/hotel-owner/_dash/dashboard'
+    | '/hotel-owner/_dash/earnings'
+    | '/hotel-owner/_dash/profile'
+    | '/hotel-owner/_dash/rooms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SiteRoute: typeof SiteRouteWithChildren
+  AdminDashRoute: typeof AdminDashRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
+  FoodVendorDashRoute: typeof FoodVendorDashRouteWithChildren
   FoodVendorLoginRoute: typeof FoodVendorLoginRoute
+  HotelOwnerDashRoute: typeof HotelOwnerDashRouteWithChildren
   HotelOwnerLoginRoute: typeof HotelOwnerLoginRoute
 }
 
@@ -446,6 +810,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteVendorRegistrationRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/admin/_dash': {
+      id: '/admin/_dash'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminDashRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/admin/login'
@@ -453,11 +824,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/food-vendor/_dash': {
+      id: '/food-vendor/_dash'
+      path: '/food-vendor'
+      fullPath: '/food-vendor'
+      preLoaderRoute: typeof FoodVendorDashRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/food-vendor/login': {
       id: '/food-vendor/login'
       path: '/food-vendor/login'
       fullPath: '/food-vendor/login'
       preLoaderRoute: typeof FoodVendorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hotel-owner/_dash': {
+      id: '/hotel-owner/_dash'
+      path: '/hotel-owner'
+      fullPath: '/hotel-owner'
+      preLoaderRoute: typeof HotelOwnerDashRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hotel-owner/login': {
@@ -487,6 +872,195 @@ declare module '@tanstack/react-router' {
       fullPath: '/package-details/$id'
       preLoaderRoute: typeof SitePackageDetailsIdRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/admin/_dash/committee': {
+      id: '/admin/_dash/committee'
+      path: '/committee'
+      fullPath: '/admin/committee'
+      preLoaderRoute: typeof AdminDashCommitteeRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/customers': {
+      id: '/admin/_dash/customers'
+      path: '/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminDashCustomersRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/dashboard': {
+      id: '/admin/_dash/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashDashboardRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/destinations': {
+      id: '/admin/_dash/destinations'
+      path: '/destinations'
+      fullPath: '/admin/destinations'
+      preLoaderRoute: typeof AdminDashDestinationsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/food-items': {
+      id: '/admin/_dash/food-items'
+      path: '/food-items'
+      fullPath: '/admin/food-items'
+      preLoaderRoute: typeof AdminDashFoodItemsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/food-orders': {
+      id: '/admin/_dash/food-orders'
+      path: '/food-orders'
+      fullPath: '/admin/food-orders'
+      preLoaderRoute: typeof AdminDashFoodOrdersRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/gallery': {
+      id: '/admin/_dash/gallery'
+      path: '/gallery'
+      fullPath: '/admin/gallery'
+      preLoaderRoute: typeof AdminDashGalleryRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/hotel-bookings': {
+      id: '/admin/_dash/hotel-bookings'
+      path: '/hotel-bookings'
+      fullPath: '/admin/hotel-bookings'
+      preLoaderRoute: typeof AdminDashHotelBookingsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/hotels': {
+      id: '/admin/_dash/hotels'
+      path: '/hotels'
+      fullPath: '/admin/hotels'
+      preLoaderRoute: typeof AdminDashHotelsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/payments': {
+      id: '/admin/_dash/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminDashPaymentsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/reports': {
+      id: '/admin/_dash/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminDashReportsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/reviews': {
+      id: '/admin/_dash/reviews'
+      path: '/reviews'
+      fullPath: '/admin/reviews'
+      preLoaderRoute: typeof AdminDashReviewsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/rooms': {
+      id: '/admin/_dash/rooms'
+      path: '/rooms'
+      fullPath: '/admin/rooms'
+      preLoaderRoute: typeof AdminDashRoomsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/tour-bookings': {
+      id: '/admin/_dash/tour-bookings'
+      path: '/tour-bookings'
+      fullPath: '/admin/tour-bookings'
+      preLoaderRoute: typeof AdminDashTourBookingsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/tour-packages': {
+      id: '/admin/_dash/tour-packages'
+      path: '/tour-packages'
+      fullPath: '/admin/tour-packages'
+      preLoaderRoute: typeof AdminDashTourPackagesRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/vendors': {
+      id: '/admin/_dash/vendors'
+      path: '/vendors'
+      fullPath: '/admin/vendors'
+      preLoaderRoute: typeof AdminDashVendorsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/admin/_dash/website-settings': {
+      id: '/admin/_dash/website-settings'
+      path: '/website-settings'
+      fullPath: '/admin/website-settings'
+      preLoaderRoute: typeof AdminDashWebsiteSettingsRouteImport
+      parentRoute: typeof AdminDashRoute
+    }
+    '/food-vendor/_dash/dashboard': {
+      id: '/food-vendor/_dash/dashboard'
+      path: '/dashboard'
+      fullPath: '/food-vendor/dashboard'
+      preLoaderRoute: typeof FoodVendorDashDashboardRouteImport
+      parentRoute: typeof FoodVendorDashRoute
+    }
+    '/food-vendor/_dash/earnings': {
+      id: '/food-vendor/_dash/earnings'
+      path: '/earnings'
+      fullPath: '/food-vendor/earnings'
+      preLoaderRoute: typeof FoodVendorDashEarningsRouteImport
+      parentRoute: typeof FoodVendorDashRoute
+    }
+    '/food-vendor/_dash/menu': {
+      id: '/food-vendor/_dash/menu'
+      path: '/menu'
+      fullPath: '/food-vendor/menu'
+      preLoaderRoute: typeof FoodVendorDashMenuRouteImport
+      parentRoute: typeof FoodVendorDashRoute
+    }
+    '/food-vendor/_dash/orders': {
+      id: '/food-vendor/_dash/orders'
+      path: '/orders'
+      fullPath: '/food-vendor/orders'
+      preLoaderRoute: typeof FoodVendorDashOrdersRouteImport
+      parentRoute: typeof FoodVendorDashRoute
+    }
+    '/food-vendor/_dash/profile': {
+      id: '/food-vendor/_dash/profile'
+      path: '/profile'
+      fullPath: '/food-vendor/profile'
+      preLoaderRoute: typeof FoodVendorDashProfileRouteImport
+      parentRoute: typeof FoodVendorDashRoute
+    }
+    '/hotel-owner/_dash/bookings': {
+      id: '/hotel-owner/_dash/bookings'
+      path: '/bookings'
+      fullPath: '/hotel-owner/bookings'
+      preLoaderRoute: typeof HotelOwnerDashBookingsRouteImport
+      parentRoute: typeof HotelOwnerDashRoute
+    }
+    '/hotel-owner/_dash/dashboard': {
+      id: '/hotel-owner/_dash/dashboard'
+      path: '/dashboard'
+      fullPath: '/hotel-owner/dashboard'
+      preLoaderRoute: typeof HotelOwnerDashDashboardRouteImport
+      parentRoute: typeof HotelOwnerDashRoute
+    }
+    '/hotel-owner/_dash/earnings': {
+      id: '/hotel-owner/_dash/earnings'
+      path: '/earnings'
+      fullPath: '/hotel-owner/earnings'
+      preLoaderRoute: typeof HotelOwnerDashEarningsRouteImport
+      parentRoute: typeof HotelOwnerDashRoute
+    }
+    '/hotel-owner/_dash/profile': {
+      id: '/hotel-owner/_dash/profile'
+      path: '/profile'
+      fullPath: '/hotel-owner/profile'
+      preLoaderRoute: typeof HotelOwnerDashProfileRouteImport
+      parentRoute: typeof HotelOwnerDashRoute
+    }
+    '/hotel-owner/_dash/rooms': {
+      id: '/hotel-owner/_dash/rooms'
+      path: '/rooms'
+      fullPath: '/hotel-owner/rooms'
+      preLoaderRoute: typeof HotelOwnerDashRoomsRouteImport
+      parentRoute: typeof HotelOwnerDashRoute
     }
   }
 }
@@ -537,11 +1111,98 @@ const SiteRouteChildren: SiteRouteChildren = {
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
+interface AdminDashRouteChildren {
+  AdminDashCommitteeRoute: typeof AdminDashCommitteeRoute
+  AdminDashCustomersRoute: typeof AdminDashCustomersRoute
+  AdminDashDashboardRoute: typeof AdminDashDashboardRoute
+  AdminDashDestinationsRoute: typeof AdminDashDestinationsRoute
+  AdminDashFoodItemsRoute: typeof AdminDashFoodItemsRoute
+  AdminDashFoodOrdersRoute: typeof AdminDashFoodOrdersRoute
+  AdminDashGalleryRoute: typeof AdminDashGalleryRoute
+  AdminDashHotelBookingsRoute: typeof AdminDashHotelBookingsRoute
+  AdminDashHotelsRoute: typeof AdminDashHotelsRoute
+  AdminDashPaymentsRoute: typeof AdminDashPaymentsRoute
+  AdminDashReportsRoute: typeof AdminDashReportsRoute
+  AdminDashReviewsRoute: typeof AdminDashReviewsRoute
+  AdminDashRoomsRoute: typeof AdminDashRoomsRoute
+  AdminDashTourBookingsRoute: typeof AdminDashTourBookingsRoute
+  AdminDashTourPackagesRoute: typeof AdminDashTourPackagesRoute
+  AdminDashVendorsRoute: typeof AdminDashVendorsRoute
+  AdminDashWebsiteSettingsRoute: typeof AdminDashWebsiteSettingsRoute
+}
+
+const AdminDashRouteChildren: AdminDashRouteChildren = {
+  AdminDashCommitteeRoute: AdminDashCommitteeRoute,
+  AdminDashCustomersRoute: AdminDashCustomersRoute,
+  AdminDashDashboardRoute: AdminDashDashboardRoute,
+  AdminDashDestinationsRoute: AdminDashDestinationsRoute,
+  AdminDashFoodItemsRoute: AdminDashFoodItemsRoute,
+  AdminDashFoodOrdersRoute: AdminDashFoodOrdersRoute,
+  AdminDashGalleryRoute: AdminDashGalleryRoute,
+  AdminDashHotelBookingsRoute: AdminDashHotelBookingsRoute,
+  AdminDashHotelsRoute: AdminDashHotelsRoute,
+  AdminDashPaymentsRoute: AdminDashPaymentsRoute,
+  AdminDashReportsRoute: AdminDashReportsRoute,
+  AdminDashReviewsRoute: AdminDashReviewsRoute,
+  AdminDashRoomsRoute: AdminDashRoomsRoute,
+  AdminDashTourBookingsRoute: AdminDashTourBookingsRoute,
+  AdminDashTourPackagesRoute: AdminDashTourPackagesRoute,
+  AdminDashVendorsRoute: AdminDashVendorsRoute,
+  AdminDashWebsiteSettingsRoute: AdminDashWebsiteSettingsRoute,
+}
+
+const AdminDashRouteWithChildren = AdminDashRoute._addFileChildren(
+  AdminDashRouteChildren,
+)
+
+interface FoodVendorDashRouteChildren {
+  FoodVendorDashDashboardRoute: typeof FoodVendorDashDashboardRoute
+  FoodVendorDashEarningsRoute: typeof FoodVendorDashEarningsRoute
+  FoodVendorDashMenuRoute: typeof FoodVendorDashMenuRoute
+  FoodVendorDashOrdersRoute: typeof FoodVendorDashOrdersRoute
+  FoodVendorDashProfileRoute: typeof FoodVendorDashProfileRoute
+}
+
+const FoodVendorDashRouteChildren: FoodVendorDashRouteChildren = {
+  FoodVendorDashDashboardRoute: FoodVendorDashDashboardRoute,
+  FoodVendorDashEarningsRoute: FoodVendorDashEarningsRoute,
+  FoodVendorDashMenuRoute: FoodVendorDashMenuRoute,
+  FoodVendorDashOrdersRoute: FoodVendorDashOrdersRoute,
+  FoodVendorDashProfileRoute: FoodVendorDashProfileRoute,
+}
+
+const FoodVendorDashRouteWithChildren = FoodVendorDashRoute._addFileChildren(
+  FoodVendorDashRouteChildren,
+)
+
+interface HotelOwnerDashRouteChildren {
+  HotelOwnerDashBookingsRoute: typeof HotelOwnerDashBookingsRoute
+  HotelOwnerDashDashboardRoute: typeof HotelOwnerDashDashboardRoute
+  HotelOwnerDashEarningsRoute: typeof HotelOwnerDashEarningsRoute
+  HotelOwnerDashProfileRoute: typeof HotelOwnerDashProfileRoute
+  HotelOwnerDashRoomsRoute: typeof HotelOwnerDashRoomsRoute
+}
+
+const HotelOwnerDashRouteChildren: HotelOwnerDashRouteChildren = {
+  HotelOwnerDashBookingsRoute: HotelOwnerDashBookingsRoute,
+  HotelOwnerDashDashboardRoute: HotelOwnerDashDashboardRoute,
+  HotelOwnerDashEarningsRoute: HotelOwnerDashEarningsRoute,
+  HotelOwnerDashProfileRoute: HotelOwnerDashProfileRoute,
+  HotelOwnerDashRoomsRoute: HotelOwnerDashRoomsRoute,
+}
+
+const HotelOwnerDashRouteWithChildren = HotelOwnerDashRoute._addFileChildren(
+  HotelOwnerDashRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SiteRoute: SiteRouteWithChildren,
+  AdminDashRoute: AdminDashRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
+  FoodVendorDashRoute: FoodVendorDashRouteWithChildren,
   FoodVendorLoginRoute: FoodVendorLoginRoute,
+  HotelOwnerDashRoute: HotelOwnerDashRouteWithChildren,
   HotelOwnerLoginRoute: HotelOwnerLoginRoute,
 }
 export const routeTree = rootRouteImport

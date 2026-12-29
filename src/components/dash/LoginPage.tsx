@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Btn, DemoNote, Field, Icon, Input, btn, toast, type Errors } from "@/components/kit";
 import { LangSwitch, Logo } from "@/components/site/SiteLayout";
@@ -9,6 +9,7 @@ import type { Role } from "@/lib/types";
 
 export function LoginPage({ role, title }: { role: Role; title: string }) {
   const { t } = useT();
+  const navigate = useNavigate();
   const demo = DEMO[role];
   const hydrated = useHydrated();
   const session = useSession();
@@ -28,6 +29,7 @@ export function LoginPage({ role, title }: { role: Role; title: string }) {
     if (!s) return;
     setSession(s);
     toast.success(t("Signed in"));
+    navigate({ to: demo.home });
   };
 
   return (
@@ -44,10 +46,15 @@ export function LoginPage({ role, title }: { role: Role; title: string }) {
               <p className="flex items-start gap-2 rounded-xl bg-success/12 px-3 py-2 text-sm font-medium text-success">
                 <Icon name="check" size={16} className="mt-0.5" /> {t("You are signed in as")} {session?.email}
               </p>
-              <DemoNote>{t("The dashboard for this role is not built yet.")}</DemoNote>
-              <Btn variant="outline" onClick={() => { setSession(null); toast.info(t("Signed out")); }}>
-                <Icon name="logout" size={16} /> {t("Log out")}
-              </Btn>
+              <div className="flex flex-wrap gap-2">
+                <Link to={demo.home} className={btn("primary")}>
+                  {t("Open Dashboard")} <Icon name="arrow" size={16} />
+                </Link>
+                <Btn variant="outline" onClick={() => { setSession(null); toast.info(t("Signed out")); }}>
+                  <Icon name="logout" size={16} /> {t("Log out")}
+                </Btn>
+              </div>
+              <DemoNote>{t("Demo sign-in only. This is not real production security.")}</DemoNote>
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="mt-5 grid gap-4">
